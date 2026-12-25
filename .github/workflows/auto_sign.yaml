@@ -2,11 +2,12 @@
 name: Auto Sign
 on:
   schedule:
-    - cron: '17 1 * * *'
+    - cron: '23 1 * * *'
   workflow_dispatch:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
       TZ: Asia/Shanghai
     steps:
@@ -31,4 +32,4 @@ jobs:
           QMSG_KEY: ${{ secrets.QMSG_KEY }}
           PUSHPLUS_KEY: ${{ secrets.PUSHPLUS_KEY }}
         run: |
-          python skyland.py
+          python -u skyland.py
