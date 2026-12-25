@@ -117,11 +117,13 @@ def config_logger():
     _post = requests.post
 
     def get(*args, **kwargs):
+        kwargs.setdefault('timeout', (10, 20))
         response = _get(*args, **kwargs)
         logger.info(f'GET {args[0]} - {response.status_code} - {filter_code(response.text)}')
         return response
 
     def post(*args, **kwargs):
+        kwargs.setdefault('timeout', (10, 20))
         response = _post(*args, **kwargs)
         logger.info(f'POST {args[0]} - {response.status_code} - {filter_code(response.text)}')
         return response
